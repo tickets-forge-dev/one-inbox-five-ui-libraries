@@ -1,0 +1,4 @@
+@import 'tailwindcss' source(none);
+@import '../../vendor/align/globals.css';
+@config '../../vendor/align/tailwind.config.ts';
+@source '../../vendor/align/components';

@@ -1,0 +1,23 @@
+/* Light tokens from coss UI’s style registry, see ./LICENSE. */
+@theme inline {
+  --color-accent: --alpha(var(--color-black) / 4%);
+  --color-background: var(--color-white);
+  --color-destructive: var(--color-red-500);
+  --color-destructive-foreground: var(--color-red-700);
+  --color-foreground: var(--color-neutral-800);
+  --color-info: var(--color-blue-500);
+  --color-info-foreground: var(--color-blue-700);
+  --color-input: --alpha(var(--color-black) / 10%);
+  --color-muted: --alpha(var(--color-black) / 4%);
+  --color-muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
+  --color-popover: var(--color-white);
+  --color-primary: var(--color-neutral-800);
+  --color-primary-foreground: var(--color-neutral-50);
+  --color-ring: var(--color-neutral-400);
+  --color-secondary: --alpha(var(--color-black) / 4%);
+  --color-secondary-foreground: var(--color-neutral-800);
+  --color-success: var(--color-emerald-500);
+  --color-success-foreground: var(--color-emerald-700);
+  --color-warning: var(--color-amber-500);
+  --color-warning-foreground: var(--color-amber-700);
+}
