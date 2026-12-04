@@ -1,3 +1,4 @@
 @import 'tailwindcss' source(none);
-@plugin 'daisyui' { themes: light --default; include: rootcolor, properties, button, badge; }
+@plugin 'daisyui' { themes: light --default; include: rootcolor, properties, button, badge, input, select, checkbox, table, modal, card, alert, join; }
 @source './daisy.jsx';
+@source '../workflow/kits/daisy.jsx';

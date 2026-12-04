@@ -6,5 +6,5 @@ export default defineConfig({
   base: './',
   plugins: [tailwind()],
   esbuild: { jsx: 'automatic' },
-  resolve: { alias: { '@/utils': local('./vendor/align/utils'), '@/registry': local('./vendor/coss/registry') } },
+  resolve: { alias: { '@/components': local('./vendor/align/components'), '@/utils': local('./vendor/align/utils'), '@/registry': local('./vendor/coss/registry') } },
 });

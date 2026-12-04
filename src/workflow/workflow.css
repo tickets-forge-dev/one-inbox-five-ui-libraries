@@ -1,0 +1,327 @@
+/* Geometry is shared; control chrome comes from each kit. */
+html {
+  color-scheme: light;
+}
+body {
+  margin: 0;
+  background: #f6f7f8;
+  color: #24262b;
+  font:
+    15px/1.46 system-ui,
+    sans-serif;
+}
+.work,
+.work * {
+  box-sizing: border-box;
+}
+.work {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0 32px;
+}
+.work h1,
+.work h2,
+.work h3,
+.work p {
+  margin: 0;
+}
+.work-head,
+.work-head nav,
+.wordmark,
+.work-head label,
+.work-title,
+.pager,
+.pager > div,
+.feature,
+.seat-choice,
+.work .review {
+  display: flex;
+  align-items: center;
+}
+.work-head {
+  min-height: 65px;
+  border-bottom: 1px solid #d4d7db;
+  gap: 32px;
+}
+.wordmark {
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -0.055em;
+  gap: 8px;
+}
+.work-head nav {
+  gap: 18px;
+  font-size: 14px;
+}
+.work-head a {
+  color: #585e65;
+  text-decoration: underline;
+}
+.work-head label {
+  margin-left: auto;
+  gap: 8px;
+  color: #585e65;
+  font-size: 13px;
+}
+.work-head select {
+  font: inherit;
+  color: #22272c;
+  border: 1px solid #cdd0d4;
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: white;
+  appearance: auto;
+}
+.work-title {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 27px 0 20px;
+}
+.work-title p,
+.original,
+.edit-title p,
+.work small,
+.work-foot {
+  color: #575d64;
+}
+.work-title h1 {
+  font-size: clamp(34px, 4vw, 47px);
+  font-weight: 680;
+  letter-spacing: -0.06em;
+  line-height: 1.13;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.work-grid > div,
+.fields > div {
+  min-width: 0;
+}
+.register,
+.edit-body {
+  padding: 22px;
+}
+.work h2,
+.work h3 {
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+.fields > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.fields > div > span:first-child,
+.seat-picker legend {
+  font-size: 13px;
+  font-weight: 600;
+}
+.work .fields input {
+  min-width: 0;
+}
+.grid-scroll {
+  overflow-x: auto;
+}
+.work .grid-scroll table {
+  width: 100%;
+}
+.grid-scroll small {
+  display: block;
+  font-size: 12px;
+}
+.guest,
+.sort-control {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+}
+.guest {
+  font-weight: 640;
+}
+.guest:hover {
+  text-decoration: underline;
+}
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pager {
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pager > div {
+  gap: 6px;
+}
+.work small {
+  font-size: 12px;
+}
+.feature {
+  background: #292b37;
+  color: #fff;
+  gap: 12px;
+  border-radius: 5px;
+  padding: 13px 16px;
+}
+.feature > svg {
+  color: #ffc988;
+}
+.feature h2 {
+  font:
+    600 27px/1.15 Georgia,
+    serif;
+}
+.feature p {
+  font-size: 12px;
+  color: #e4dccf;
+}
+.feature > span:last-child {
+  margin-left: auto;
+  background: #fff;
+  color: #383842;
+}
+.edit-title {
+  margin: 18px 0 4px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.edit-title p,
+.original {
+  font-size: 13px;
+}
+.seat-picker {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 16px 0;
+}
+.seat-rail {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #535962;
+  border-top: 2px solid #bac1c9;
+  margin-top: 10px;
+  padding-top: 2px;
+}
+.seat-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 8px;
+  margin: 14px 0 12px;
+}
+.seat-choice {
+  gap: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.seat-choice:has(:disabled),
+.seat-choice:has([data-disabled]) {
+  color: #71777e;
+}
+.review {
+  justify-content: end;
+  margin-top: 16px;
+}
+.work-foot {
+  font-size: 12px;
+  padding: 16px 0;
+}
+.bare-panel {
+  background: white;
+  border: 1px solid var(--stroke-soft-200, #ddd);
+  border-radius: 12px;
+}
+.no-matches {
+  padding: 20px 0;
+}
+.no-matches p {
+  margin: 4px 0 12px;
+}
+.modal-box h2 {
+  font-size: 20px;
+  font-weight: 650;
+}
+.modal-box p {
+  margin-top: 10px;
+}
+html[data-matinee][data-kit='coss'] {
+  --booking-primary: #00765f;
+}
+html[data-matinee][data-kit='align'] {
+  --primary-base: #00765f;
+}
+html[data-matinee][data-kit='daisy'] {
+  --color-primary: #00765f;
+}
+html[data-matinee][data-kit='hero'] {
+  --accent: #00765f;
+}
+@media (max-width: 820px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+  .work {
+    padding: 0 14px;
+  }
+  .work-head {
+    gap: 12px;
+  }
+  .register,
+  .edit-body {
+    padding: 16px;
+  }
+}
+@media (max-width: 500px) {
+  .work-head {
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+  .work-head nav {
+    gap: 8px;
+  }
+  .work-head label {
+    gap: 3px;
+  }
+  .work-title {
+    align-items: start;
+    flex-direction: column;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .work-grid {
+    gap: 12px;
+  }
+  .pager {
+    flex-wrap: wrap;
+  }
+  .work .seat-list {
+    justify-content: start;
+  }
+}
+.receipt {
+  margin-bottom: 16px;
+}
+/* The shell has no motion. Kit overlays manage their own positioning lifecycle. */

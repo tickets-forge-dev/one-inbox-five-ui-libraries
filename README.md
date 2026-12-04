@@ -1,22 +1,10 @@
-# One inbox, five UI libraries
+# Two tickets, one seat left: five UI libraries at the box office
 
-Nora bought two movie tickets and got one barcode. Here’s the same box office inbox with five different sets of controls. Look at **Assign to Maya** next to **Resolve ticket**: which action would you notice first?
+Nora wants to move two tickets to Saturday’s 21:30 screening of *Lunar Run*. There’s one seat left. Below is the same failed change in five libraries: one selected seat, three unavailable seats, and an explanation of what to do next. The images are browser captures, not AI-generated designs.
 
-![The same ticket status and agent actions rendered by coss UI, AlignUI, daisyUI, HeroUI and Ant Design](screenshots/comparison.png)
+![Five implementations of the same failed booking change: date and screening controls, seat checkboxes and validation message](screenshots/booking/comparison.png)
 
-## Choose by the control, not the whole screenshot
-
-| Library | What to look at in this example | Full screenshot |
-| --- | --- | --- |
-| [coss UI](https://coss.com/ui) | A charcoal Resolve button leaves color to the Open and Urgent badges. A useful starting point if status should carry the color. | [View inbox](screenshots/coss.png) |
-| [AlignUI](https://www.alignui.com/) | The status pills have leading dots. The blue primary action stands out next to the thin outline on Assign. | [View inbox](screenshots/align.png) |
-| [daisyUI](https://daisyui.com/) | Compare the dark outline on Assign with the violet Resolve button. Try this one if you want to style ordinary HTML buttons with classes instead of a React component API. | [View inbox](screenshots/daisy.png) |
-| [HeroUI](https://www.heroui.com/) | Both actions are pill-shaped. The filled versus outlined treatment distinguishes their roles without changing their silhouette. | [View inbox](screenshots/hero.png) |
-| [Ant Design](https://ant.design/) | The rectangular status tags and compact buttons fit this queue without drawing much attention away from the message. | [View inbox](screenshots/ant.png) |
-
-The layout, copy, illustration and four fictional bookings are shared. Each kit supplies the actual buttons and badges (chips or tags), using the variants in [`src/kits`](src/kits). The header selector reloads the page so only one kit’s styles apply at a time. These are five implementations of **one** screen, not five independent AI generations or a ranking of the entire libraries.
-
-## Run it on your computer
+## Try it locally
 
 With Node.js 22.12+ and npm:
 
@@ -25,9 +13,60 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. Use **UI library** to switch kits. Filter to urgent tickets, open one, assign it to Maya, then resolve or reopen it. Switching kits or reloading resets the mock data. There’s no backend, account, model call or API key.
+Open the local address printed by Vite. There’s no account, API key, backend or paid service. Reloading or changing libraries resets the fictional bookings.
 
-## Reproduce the article images
+1. Find **Nora Ellis**, booking **#142**. Select **F08** and choose **Review change**. Saturday at 21:30 can’t accommodate two tickets.
+2. Change **Screening** to **19:00**, select **F08** and **F09**, then review again. Press **Escape**: focus returns to **Review change** and the original booking stays put.
+3. Review again and choose **Confirm move**. Look for the new screening, seats and **Moved** status in the register. Filter by **Moved** to find it again.
+4. Switch libraries to repeat the task, or choose **Try Matinee green** to change a single brand setting.
+
+## What actually came from each kit?
+
+The register and editor use the same rules, copy and data. Each kit renders its **own controls**, not a shared set of controls with five color schemes. Names in the table refer to what this version of the demo uses, not everything a library offers.
+
+| Widget | [coss UI](https://coss.com/ui) | [AlignUI](https://www.alignui.com/) | [daisyUI](https://daisyui.com/) | [HeroUI](https://www.heroui.com/) | [Ant Design](https://ant.design/) |
+| --- | --- | --- | --- | --- | --- |
+| Search, status filter, screening selector | Input, Base UI Select | Input, Radix Select | `input` and `select` classes on HTML controls | Input, Select + ListBox | Input, Select |
+| Booking register | Table primitives | Table primitives | `table` on HTML table | Table with keyboard grid selection | Table with columns and data source |
+| Page navigation | Pagination with previous/next triggers | Pagination items and navigation buttons | `join` + buttons | Pagination links and triggers | Pagination component |
+| Detail panel | Card | Shared panel, not an AlignUI card | `card` | Card | Card |
+| Date selection | Calendar (`@daypicker/react`) + Popover | Native date input inside AlignUI Input¹ | Native date input with `input` class | Calendar + Popover, `@internationalized/date` | DatePicker with Day.js |
+| Seats | Base UI Checkbox | Radix Checkbox | `checkbox` on HTML inputs | Checkbox | Checkbox |
+| Status / primary action | Badge / Button | Badge / Button | `badge` / `btn` | Chip / Button | Tag / Button |
+| Inline validation / success receipt | Alert variants | Alert variants | `alert` classes | Alert variants | Alert variants |
+| Confirm / Escape | Dialog (Base UI) | Modal (Radix) | Native `<dialog>` styled with `modal` | Modal | Modal |
+
+¹ The [pinned AlignUI starter](https://github.com/alignui/alignui-nextjs-typescript-starter/tree/f37bd913a058ceca39d5bfc2369ec420018e5716) does include a calendar. Its `react-day-picker@8.10.1` declares a React peer range ending at 18; this app uses React 19. We chose a native date input instead of ignoring the incompatibility. That’s an integration choice, not a missing feature of AlignUI.
+
+**Shared application code:** experiment navigation, two-column layout, film header, search/sort/filter/page state, seat inventory rules, empty-state copy and save handling. Selection and focus behavior can depend on wiring as well as the library: for example, AlignUI’s controlled modal explicitly restores focus to the review button. The success message is a persistent inline notice, not a toast. Nothing is written to a real booking system.
+
+## What happens if you change just the primary color?
+
+We tested the **Review change** button with keyboard focus, the selected booking row, and the button’s visible focus ring. One setting changed to `#00765f`; nothing else was retuned. Results are from the light-theme variants used here.
+
+| Kit | One setting | Primary button | Selected row background | Focus ring |
+| --- | --- | --- | --- | --- |
+| coss UI | primary color in the local registry theme | Green | Stayed neutral | Stayed neutral; the button’s drop shadow changed |
+| AlignUI | `--primary-base` | Green | No change | Stayed blue |
+| daisyUI | `--color-primary` | Green | No change | Green |
+| HeroUI | `--accent` | Green | No change | Green |
+| Ant Design | `ConfigProvider` → `colorPrimary` | Green | Changed to a green tint | Changed to a green tint |
+
+[Raw before/after computed styles](screenshots/booking/brand-test.json). This is a test of a single setting in this app, not a limit on how far any library can be customized.
+
+## Full-size screenshots
+
+| Library | Failed change | Open calendar | Confirmation |
+| --- | --- | --- | --- |
+| coss UI | [Booking](screenshots/booking/coss-unavailable.png) | [Calendar](screenshots/booking/coss-calendar.png) | [Dialog](screenshots/booking/coss-confirm.png) |
+| AlignUI | [Booking](screenshots/booking/align-unavailable.png) | Browser-native picker | [Dialog](screenshots/booking/align-confirm.png) |
+| daisyUI | [Booking](screenshots/booking/daisy-unavailable.png) | Browser-native picker | [Dialog](screenshots/booking/daisy-confirm.png) |
+| HeroUI | [Booking](screenshots/booking/hero-unavailable.png) | [Calendar](screenshots/booking/hero-calendar.png) | [Dialog](screenshots/booking/hero-confirm.png) |
+| Ant Design | [Booking](screenshots/booking/ant-unavailable.png) | [Calendar](screenshots/booking/ant-calendar.png) | [Dialog](screenshots/booking/ant-confirm.png) |
+
+The form captures use the same 1240 × 760 CSS-pixel viewport at 2× resolution. The comparison figure uses actual crops from those forms. Browser-native date popups aren’t part of the page screenshot; we haven’t substituted imitations.
+
+## Reproduce the evidence
 
 With Google Chrome installed:
 
@@ -36,6 +75,8 @@ npm run build
 npm run capture
 ```
 
-The capture script serves the build on loopback, opens the same ticket at 1120 × 760 CSS pixels (2× resolution), and writes the five PNGs plus the comparison sheet to [`screenshots/`](screenshots/). It checks the controls and mobile overflow for every kit. The comparison sheet uses crops from the rendered controls, not hand-drawn imitations.
+These commands run both experiments. The booking capture exercises search and empty results, status filtering, sort, pagination, date and screening changes, unavailable seats, recovery, confirmation, Escape/focus return, the saved row and mobile overflow. Screenshots are generated from the local build with external HTTP requests blocked. See [`src/workflow/kits/`](src/workflow/kits/) for the five implementations and [`workflow-capture.mjs`](workflow-capture.mjs) for the checks.
 
-**Sources:** Brendan Jowett’s [video](https://www.youtube.com/watch?v=K8Fwli2qd9A) supplied the shortlist, not these screenshots. coss UI [registry components](https://github.com/cosscom/ui/tree/106c20b698cad8f7a3f549fd55747a641c8cfd40/apps/ui/registry/default/ui) and [light theme tokens](https://coss.com/ui/r/style.json), and AlignUI’s [official starter](https://github.com/alignui/alignui-nextjs-typescript-starter/tree/f37bd913a058ceca39d5bfc2369ec420018e5716) are included with their [coss](vendor/coss/LICENSE) and [AlignUI](vendor/align/LICENSE) license notices. The AlignUI variant helper is simplified because this demo passes no custom utility overrides. The other kits are version-locked npm dependencies.
+The original [button-and-badge comparison](screenshots/comparison.png) is still available through **Inbox** (`?view=inbox&kit=coss`).
+
+**Sources:** [Brendan Jowett’s video](https://www.youtube.com/watch?v=K8Fwli2qd9A) supplied the shortlist. coss UI’s [registry components](https://github.com/cosscom/ui/tree/106c20b698cad8f7a3f549fd55747a641c8cfd40/apps/ui/registry/default/ui) and AlignUI’s [starter](https://github.com/alignui/alignui-nextjs-typescript-starter/tree/f37bd913a058ceca39d5bfc2369ec420018e5716) are included under their respective [coss](vendor/coss/LICENSE) and [AlignUI](vendor/align/LICENSE) license notices. The local coss theme uses light [registry tokens](https://coss.com/ui/r/style.json); AlignUI’s class helpers are adapted for this app. npm packages are version-locked.

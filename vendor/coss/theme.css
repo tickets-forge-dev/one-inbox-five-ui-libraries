@@ -1,4 +1,5 @@
 /* Light tokens from coss UI’s style registry, see ./LICENSE. */
+:root{--background:var(--color-white);--card:var(--color-white)}
 @theme inline {
   --color-accent: --alpha(var(--color-black) / 4%);
   --color-background: var(--color-white);
@@ -11,7 +12,11 @@
   --color-muted: --alpha(var(--color-black) / 4%);
   --color-muted-foreground: color-mix(in srgb, var(--color-neutral-500) 90%, var(--color-black));
   --color-popover: var(--color-white);
-  --color-primary: var(--color-neutral-800);
+  --color-primary: var(--booking-primary,var(--color-neutral-800));
+  --color-border: --alpha(var(--color-black) / 8%);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-neutral-800);
+  --color-popover-foreground: var(--color-neutral-800);
   --color-primary-foreground: var(--color-neutral-50);
   --color-ring: var(--color-neutral-400);
   --color-secondary: --alpha(var(--color-black) / 4%);

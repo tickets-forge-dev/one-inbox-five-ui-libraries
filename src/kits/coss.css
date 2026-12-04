@@ -1,3 +1,4 @@
 @import 'tailwindcss' source(none);
 @import '../../vendor/coss/theme.css';
 @source '../../vendor/coss';
+@layer base { *, ::before, ::after { @apply border-border outline-ring/50; } }

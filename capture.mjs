@@ -18,7 +18,7 @@ try {
   await mkdir('screenshots',{recursive:true});
   const rows = [];
   for (const [id,name] of Object.entries(kits)) {
-    await page.goto(`${base}?kit=${id}`);
+    await page.goto(`${base}?kit=${id}&view=inbox`);
     const btn = text=>page.getByRole('button',{name:text,exact:true});
     const subject = page.getByRole('heading',{name:'Two seats, one barcode'});
     await subject.waitFor(); await page.evaluate(()=>document.fonts.ready);
